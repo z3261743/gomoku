@@ -3,16 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌸 五子棋</title>
+<title>💜 库洛米五子棋 💜</title>
 <style>
   :root {
-    --pink-light: #fce4ec;
-    --pink: #f8a5c2;
-    --pink-deep: #e91e63;
-    --lavender: #e8d5f5;
-    --lavender-deep: #9c27b0;
+    --kuromi-purple: #7c4dff;
+    --kuromi-dark: #4a148c;
+    --kuromi-pink: #ff4081;
+    --kuromi-bg: #f3e5f5;
     --white-card: rgba(255,255,255,0.85);
-    --shadow: 0 4px 20px rgba(200,160,180,0.25);
+    --shadow: 0 4px 20px rgba(120,80,160,0.25);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,7 +22,7 @@
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 30%, #e8eaf6 60%, #fce4ec 100%);
+    background: linear-gradient(135deg, #f3e5f5 0%, #ede7f6 30%, #e8eaf6 60%, #f3e5f5 100%);
     background-attachment: fixed;
     font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     gap: 16px;
@@ -32,13 +31,13 @@
     overflow-x: hidden;
   }
 
-  /* Floating cherry blossom petals */
+  /* Floating skull decorations */
   body::before {
-    content: '🌸 🌸 🌸 🌸 🌸';
+    content: '💀 💀 💀 💀 💀';
     position: fixed;
     top: 0; left: 0; right: 0;
     font-size: 24px;
-    opacity: 0.12;
+    opacity: 0.10;
     pointer-events: none;
     animation: floatAcross 30s linear infinite;
     white-space: nowrap;
@@ -56,7 +55,7 @@
     backdrop-filter: blur(10px);
     border-radius: 24px;
     padding: 30px 36px;
-    box-shadow: var(--shadow), 0 0 0 1px rgba(248,165,194,0.2);
+    box-shadow: var(--shadow), 0 0 0 1px rgba(124,77,255,0.2);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -68,7 +67,7 @@
 
   h1 {
     font-size: 32px;
-    background: linear-gradient(135deg, var(--pink-deep), var(--lavender-deep));
+    background: linear-gradient(135deg, var(--kuromi-pink), var(--kuromi-dark));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -79,11 +78,11 @@
   .status {
     font-size: 18px;
     font-weight: 600;
-    background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+    background: linear-gradient(135deg, #f3e5f5, #ede7f6);
     padding: 10px 28px;
     border-radius: 24px;
-    color: #6a1b9a;
-    box-shadow: 0 2px 10px rgba(200,160,200,0.2);
+    color: #4a148c;
+    box-shadow: 0 2px 10px rgba(120,80,160,0.2);
     transition: all 0.3s ease;
   }
 
@@ -102,7 +101,7 @@
     background: linear-gradient(145deg, #d7ccc8, #bcaaa4);
     padding: 16px;
     border-radius: 12px;
-    box-shadow: 0 8px 32px rgba(180,140,160,0.25), inset 0 0 0 2px #a1887f;
+    box-shadow: 0 8px 32px rgba(100,60,140,0.25), inset 0 0 0 2px #7e57c2;
   }
 
   .board {
@@ -168,13 +167,13 @@
   }
 
   .cell .stone.black {
-    background: radial-gradient(circle at 32% 32%, #666, #1a1a1a 65%, #000);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    background: radial-gradient(circle at 32% 32%, #444, #1a1a1a 55%, #000);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45);
   }
 
   .cell .stone.white {
-    background: radial-gradient(circle at 32% 32%, #fff, #e8e8e8 65%, #ccc);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    background: radial-gradient(circle at 32% 32%, #f5f0ff, #e8dff5 65%, #d1c4e9);
+    box-shadow: 0 2px 6px rgba(100,60,140,0.2);
   }
 
   .cell .stone.win-highlight {
@@ -188,7 +187,7 @@
   }
 
   .cell:hover:not(.no-hover) {
-    background: rgba(248,165,194,0.15);
+    background: rgba(179,136,255,0.15);
     border-radius: 4px;
   }
 
@@ -211,15 +210,15 @@
     border-radius: 24px;
     cursor: pointer;
     color: #fff;
-    background: linear-gradient(135deg, var(--pink), #ce93d8);
-    box-shadow: 0 3px 12px rgba(200,140,180,0.3);
+    background: linear-gradient(135deg, #7c4dff, #4a148c);
+    box-shadow: 0 3px 12px rgba(100,60,160,0.3);
     transition: all 0.2s ease;
     letter-spacing: 1px;
   }
 
   .buttons button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 18px rgba(200,140,180,0.4);
+    box-shadow: 0 5px 18px rgba(100,60,160,0.45);
   }
 
   .buttons button:active {
@@ -227,11 +226,11 @@
   }
 
   .buttons button.active-mode {
-    background: linear-gradient(135deg, #e91e63, #9c27b0);
+    background: linear-gradient(135deg, #ff4081, #4a148c);
   }
 
   footer {
-    color: #b39ddb;
+    color: #9575cd;
     font-size: 13px;
     letter-spacing: 3px;
     margin-top: 4px;
@@ -254,7 +253,35 @@
 <body>
 
 <div class="container">
-  <h1>🌸 五子棋</h1>
+  <!-- Kuromi face SVG -->
+  <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:-8px;">
+    <!-- Black hood -->
+    <ellipse cx="32" cy="18" rx="24" ry="18" fill="#1a1a1a"/>
+    <!-- Ears -->
+    <polygon points="12,12 8,0 20,10" fill="#1a1a1a"/>
+    <polygon points="52,12 56,0 44,10" fill="#1a1a1a"/>
+    <!-- Pink skull on hood -->
+    <circle cx="32" cy="10" r="7" fill="#ff4081"/>
+    <!-- Skull face -->
+    <ellipse cx="30" cy="9" rx="1.5" ry="2" fill="#1a1a1a"/>
+    <ellipse cx="34" cy="9" rx="1.5" ry="2" fill="#1a1a1a"/>
+    <ellipse cx="32" cy="12" rx="1" ry="1.5" fill="#1a1a1a"/>
+    <!-- White face -->
+    <ellipse cx="32" cy="36" rx="18" ry="15" fill="#fff"/>
+    <!-- Eyes -->
+    <ellipse cx="27" cy="34" rx="3" ry="3.5" fill="#1a1a1a"/>
+    <ellipse cx="37" cy="34" rx="3" ry="3.5" fill="#1a1a1a"/>
+    <!-- Eye highlights -->
+    <circle cx="28" cy="33" r="1" fill="#fff"/>
+    <circle cx="38" cy="33" r="1" fill="#fff"/>
+    <!-- Blush -->
+    <ellipse cx="23" cy="39" rx="3" ry="2" fill="#ff4081" opacity="0.3"/>
+    <ellipse cx="41" cy="39" rx="3" ry="2" fill="#ff4081" opacity="0.3"/>
+    <!-- Mouth -->
+    <path d="M29,41 Q32,44 35,41" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+
+  <h1>💜 库洛米五子棋 💜</h1>
 
   <div class="status" id="status">⚫ 黑棋回合</div>
 
@@ -267,7 +294,7 @@
     <button id="btn-restart">🔄 重新开始</button>
   </div>
 
-  <footer>给宝贝女儿的小游戏 💕</footer>
+  <footer>给宝贝女儿的库洛米小游戏 🖤💜</footer>
 </div>
 
 <script>
@@ -657,6 +684,12 @@
   // --- Start ---
   initBoard();
 </script>
+
+<!-- Skull decorations at page corners -->
+<div style="position:fixed;top:10px;left:10px;font-size:28px;opacity:0.25;pointer-events:none;z-index:0;">💀</div>
+<div style="position:fixed;top:10px;right:10px;font-size:28px;opacity:0.25;pointer-events:none;z-index:0;">💀</div>
+<div style="position:fixed;bottom:10px;left:10px;font-size:28px;opacity:0.25;pointer-events:none;z-index:0;">💀</div>
+<div style="position:fixed;bottom:10px;right:10px;font-size:28px;opacity:0.25;pointer-events:none;z-index:0;">💀</div>
 
 </body>
 </html>
