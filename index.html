@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 五子棋</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #f5e6d3;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+    color: #5d4037;
+    letter-spacing: 4px;
+  }
+
+  .status {
+    font-size: 18px;
+    color: #4e342e;
+    background: #fff3e0;
+    padding: 8px 24px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .board-wrapper {
+    background: #dcb35c;
+    padding: 18px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2), inset 0 0 0 2px #c9a144;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(15, 36px);
+    grid-template-rows: repeat(15, 36px);
+    background: #dcb35c;
+  }
+
+  .cell {
+    width: 36px;
+    height: 36px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Horizontal grid line through center */
+  .cell::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #5d4037;
+    transform: translateY(-0.5px);
+    pointer-events: none;
+  }
+
+  /* Vertical grid line through center */
+  .cell::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #5d4037;
+    transform: translateX(-0.5px);
+    pointer-events: none;
+  }
+
+  /* Clip grid lines at board edges */
+  .cell.top::after    { top: 50%; }
+  .cell.bottom::after { bottom: 50%; }
+  .cell.left::before  { left: 50%; }
+  .cell.right::before { right: 50%; }
+
+  /* Star points (天元 and corner stars) */
+  .cell.star-point::before,
+  .cell.star-point::after {
+    /* keep grid lines */
+  }
+
+  .cell.star-point .star-dot {
+    width: 8px;
+    height: 8px;
+    background: #5d4037;
+    border-radius: 50%;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Stone placed on intersection */
+  .cell .stone {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .cell .stone.black {
+    background: radial-gradient(circle at 35% 35%, #555, #111 60%, #000);
+  }
+
+  .cell .stone.white {
+    background: radial-gradient(circle at 35% 35%, #fff, #e0e0e0 60%, #bbb);
+  }
+
+  .cell:hover {
+    background: rgba(0,0,0,0.05);
+    border-radius: 2px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 16px;
+  }
+
+  .buttons button {
+    font-size: 16px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 24px;
+    cursor: pointer;
+    background: #8d6e63;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .buttons button:hover {
+    background: #6d4c41;
+  }
+
+  .buttons button:active {
+    transform: scale(0.96);
+  }
+
+  footer {
+    color: #a1887f;
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🌸 五子棋</h1>
+
+<div class="status" id="status">⚫ 黑棋回合</div>
+
+<div class="board-wrapper">
+  <div class="board" id="board"></div>
+</div>
+
+<div class="buttons">
+  <button id="btn-ai">🤖 人机对弈</button>
+  <button id="btn-restart">🔄 重新开始</button>
+</div>
+
+<footer>给宝贝女儿的小游戏 💕</footer>
+
+<script>
+  const BOARD_SIZE = 15;
+
+  // Star points on a 15×15 board
+  const STAR_POINTS = new Set([
+    '3,3', '3,7', '3,11',
+    '7,3', '7,7', '7,11',
+    '11,3', '11,7', '11,11'
+  ]);
+
+  const boardEl = document.getElementById('board');
+  const statusEl = document.getElementById('status');
+  const cells = []; // 2D array of cell DOM elements
+
+  // Generate the 15×15 grid dynamically
+  for (let row = 0; row < BOARD_SIZE; row++) {
+    cells[row] = [];
+    for (let col = 0; col < BOARD_SIZE; col++) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.dataset.row = row;
+      cell.dataset.col = col;
+
+      // Edge clipping classes
+      if (row === 0) cell.classList.add('top');
+      if (row === BOARD_SIZE - 1) cell.classList.add('bottom');
+      if (col === 0) cell.classList.add('left');
+      if (col === BOARD_SIZE - 1) cell.classList.add('right');
+
+      // Star point decoration
+      if (STAR_POINTS.has(`${row},${col}`)) {
+        cell.classList.add('star-point');
+        const dot = document.createElement('div');
+        dot.className = 'star-dot';
+        cell.appendChild(dot);
+      }
+
+      // Click handler (placeholder for now)
+      cell.addEventListener('click', () => {
+        console.log(`Cell clicked: row=${row}, col=${col}`);
+      });
+
+      boardEl.appendChild(cell);
+      cells[row][col] = cell;
+    }
+  }
+
+  // Button event listeners (placeholder for now)
+  document.getElementById('btn-ai').addEventListener('click', () => {
+    console.log('AI mode toggled');
+  });
+
+  document.getElementById('btn-restart').addEventListener('click', () => {
+    console.log('Restart clicked');
+  });
+</script>
+
+</body>
+</html>
